@@ -1,17 +1,19 @@
-# Control de Asistencia de Trabajadores
-## Descripción
-Este proyecto permite a los trabajadores hacer check-in al entrar y check-out al salir. 
-Cada trabajador elige su nombre y registra sus horas de entrada y salida. 
-La ventana de administrador permite ver las horas trabajadas, configurar días festivos y aplicar tarifas especiales.
+# Worker Attendance Control
+## Description
 
-## Tecnologías utilizadas
+This project allows workers to check in when they arrive and check out when they leave.
+Each worker selects their name and records their entry and exit times.
+The administrator window allows viewing worked hours, configuring holidays, and applying special rates.
+
+## Technologies used
 
 - Python
-- Tkinter (interfaz gráfica)
-- SQLite (base de datos local)
-- Arquitectura modular (DAO, Modelos y UI)
+- Tkinter (graphical interface)
+- SQLite (local database)
+- Modular architecture (DAO, Models, and UI)
 
-## Estructura del proyecto
+
+## Project structure
 ```
 control_asistencia/
 │
@@ -48,25 +50,24 @@ control_asistencia/
 │
 └── evidencias/
 ```
-## Explicación técnica
+The system was developed using Python with a graphical interface in Tkinter and a local SQLite database.
 
-El sistema fue desarrollado utilizando Python con interfaz gráfica en Tkinter y una base de datos SQLite local.
+The project follows a modular architecture that separates responsibilities:
 
-El proyecto sigue una arquitectura modular separando responsabilidades:
+- **UI:** contains the system windows for worker, administrator, and reports.
+- **Models:** represent the system entities such as worker, attendance, rates, and holidays.
+- **DAO:** handles data access and communication with the database.
+- **Database:** manages the connection and initialization of the database.
 
-- **UI:** contiene las ventanas del sistema para trabajador, administrador y reportes.
-- **Modelos:** representan las entidades del sistema como trabajador, asistencia, tarifas y festivos.
-- **DAO:** se encarga del acceso a datos y comunicación con la base de datos.
-- **Database:** maneja la conexión y la inicialización de la base de datos.
+The system flow is:
 
-El flujo general del sistema es:
+1. The worker selects their name and records check-in or check-out.
+2. The information is saved in the SQLite database.
+3. The administrator can review worked hours and configure holidays or special rates.
+4. The system generates payment reports based on the recorded information.
 
-1. El trabajador selecciona su nombre y registra entrada o salida.
-2. La información se guarda en la base de datos SQLite.
-3. El administrador puede consultar horas trabajadas y configurar días festivos o tarifas especiales.
-4. El sistema genera informes de pago basados en la información registrada.
 
-## Evidencias
+## Evidence
 
 ![ventana_principal](evidencias/principal.png)
 ![checkbos_nombres](evidencias/buscar_trabajador.png)
